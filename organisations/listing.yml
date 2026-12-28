@@ -1,3 +1,8 @@
+- name: Westpark parkrun, Munich
+  url: https://www.parkrun.com.de/westpark/
+  desc: |
+    weekly 5 km timed run, part of a global network of events.
+    I am an event director and regular run director, and I both run and volunteer in various roles in Westpark and at other locations.
 - name: Hiking Buddies Munich
   url: https://www.hiking-buddies.com/
   desc: |
