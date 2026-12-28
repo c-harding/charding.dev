@@ -3,6 +3,7 @@
 require 'date'
 require 'shellwords'
 
+require_relative 'page'
 require_relative 'write_if_changed'
 
 class Entry
@@ -41,6 +42,12 @@ def url_path(filename)
   filename.delete_prefix('src/').sub(/(?<=\.html)\..+$/, '').sub(/(^|\/)index\.html$/, '\1')
 end
 
+# The files that a page is made from: its source, and any listings that it shows
+def sources(filename)
+  return [filename] unless filename.end_with? '.haml'
+  [filename, *Page.new(File.read(filename), filename.delete_suffix('.haml')).dependencies]
+end
+
 fqdn = ARGV[0]
 
 begin
@@ -59,7 +66,7 @@ end
 inputs = `git ls-files -z -- 'src/*.html' 'src/*.html.*'`.split("\0")
 
 urlset = inputs.reject {|input| input.end_with? '.redirect' }.map do |input|
-  date = `git log -1 --format=%cI -- #{input.shellescape}`.strip
+  date = `git log -1 --format=%cI -- #{sources(input).shelljoin}`.strip
   Entry.new(fqdn + url_path(input), date)
 end
 

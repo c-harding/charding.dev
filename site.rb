@@ -10,6 +10,7 @@ def haml_template(source)
   Haml::Template.new(escape_html: false, attr_quote: "'", buffer: '@haml_buffer') { source }
 end
 
+# Show the items in a listing.yml. For use in page templates, as it relies on Page's methods.
 def listing(link=nil, &block)
   src_folder = File.join(File.dirname(__FILE__), 'src')
   link = File.join(link,'') unless link.nil?
@@ -20,7 +21,9 @@ def listing(link=nil, &block)
     folder = File.join(src_folder, current_path, link || '')
   end
 
-  items = YAML.load_file(File.join(folder, "listing.yml"))
+  listing_file = File.join(folder, "listing.yml")
+  depends_on listing_file
+  items = YAML.load_file(listing_file)
   hide_link = link.nil? || Dir.glob(File.join(folder, "index.html.*")).empty?
   if hide_link
     filtered_items = items
