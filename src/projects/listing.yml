@@ -2,6 +2,10 @@
   url: https://activity-map.charding.dev/
   desc: powered by Strava, a tool for viewing all recorded Strava activities and planned routes on one map, with options for filtering activities. This uses Mapbox and the Strava API.
   homepage: true
+- name: Train Picker
+  url: https://picker.charding.dev/
+  desc: a random name picker, where a model train stops at a randomly chosen person’s station. Built with three.js.
+  homepage: true
 - name: Hiking with Charlie
   url: https://hiking.charding.dev/all
   desc: a quick view of all hikes I am organising/have organised through Hiking Buddies. Originally created in order to provide short links with improved link previews for social media.
