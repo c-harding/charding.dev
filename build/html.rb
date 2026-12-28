@@ -10,12 +10,22 @@ class Page
     @overwritten_regions = []
     @unused_regions = []
     @output = output
-    @content = Haml::Engine.new(haml).to_html(self)
+    @content = haml_template(haml).render(self)
+  end
+
+  # Run a template block, returning what it renders rather than adding it to the page.
+  def capture
+    outer_buffer = @haml_buffer
+    @haml_buffer = +''
+    yield
+    @haml_buffer
+  ensure
+    @haml_buffer = outer_buffer
   end
 
   def content_for region
     @overwritten_regions << region if @regions.key? region
-    @regions[region] = capture_haml { yield }
+    @regions[region] = capture { yield }
     @unused_regions << region
   end
 
@@ -33,20 +43,19 @@ class Page
   end
 
   def link_to(url, classes=[])
-    if url == "/"
-      return {href: url, class: [("this" if "/#{path}" == "/")] + classes}
-    else
-      return {href: url, class: [("this" if "/#{path}".start_with? url)] + classes}
-    end
+    current = url == "/" ? path.empty? : "/#{path}".start_with?(url)
+    classes = ["this"] + classes if current
+    # Haml renders an empty class list as class='', so leave it out
+    classes.empty? ? {href: url} : {href: url, class: classes}
   end
 
   def to_html(template)
     begin
-      html = template.to_html self do |region|
+      html = template.render self do |region|
         if region.nil?
           @content
         else
-          self[region] ? capture_haml { self[region] } : nil
+          self[region]
         end
       end
     rescue NameError => e
@@ -66,7 +75,7 @@ end
 class HamlParser
   def initialize(template_path)
     @template_path = template_path
-    @template = Haml::Engine.new(File.read(@template_path))
+    @template = haml_template(File.read(@template_path))
 
     @@singleton = self
   end

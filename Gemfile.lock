@@ -1,29 +1,52 @@
 GEM
   remote: https://rubygems.org/
   specs:
-    ffi (1.15.5)
-    haml (5.2.2)
-      temple (>= 0.8.0)
+    google-protobuf (4.37.1-arm64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.37.1-x86_64-linux-gnu)
+      rake (~> 13.3)
+    haml (7.5.2)
+      prism (>= 1.1.0)
+      temple (>= 0.8.2)
+      thor
       tilt
-    haml-contrib (1.0.0.1)
-      haml (>= 3.2.0.alpha.13)
-    kramdown (2.4.0)
-      rexml
-    rexml (3.4.2)
-    sassc (2.4.0)
-      ffi (~> 1.9)
-    temple (0.8.2)
-    tilt (2.0.10)
+    kramdown (2.6.1)
+      rexml (>= 3.4.4)
+    prism (2.3.0-arm64-darwin)
+    prism (2.3.0-x86_64-linux-gnu)
+    rake (13.4.2)
+    rexml (3.5.3)
+    sass-embedded (2.3.0-arm64-darwin)
+      google-protobuf (~> 4.31)
+    sass-embedded (2.3.0-x86_64-linux-gnu)
+      google-protobuf (~> 4.31)
+    temple (0.10.7)
+    thor (1.5.0)
+    tilt (2.10.0)
 
 PLATFORMS
-  ruby
-  x86_64-darwin-20
+  arm64-darwin
+  x86_64-linux-gnu
 
 DEPENDENCIES
-  haml (~> 5.2)
-  haml-contrib (~> 1.0)
-  kramdown (~> 2.4)
-  sassc (~> 2.4)
+  haml (~> 7.5)
+  kramdown (~> 2.6)
+  sass-embedded (~> 2.3)
+
+CHECKSUMS
+  google-protobuf (4.37.1-arm64-darwin) sha256=b207b982ccd6faadf6b9b06273b71e0eefac67532f744c9596a66cf2b2488c5c
+  google-protobuf (4.37.1-x86_64-linux-gnu) sha256=dbfec358670257ab0aa7f4455404e88b5253d592af8c84b8243161d7d420c1ea
+  haml (7.5.2) sha256=fcef494c3c5f173f5b38338b1ade7e65b1de37194919b901f047cac76f370d42
+  kramdown (2.6.1) sha256=fbef3479b69c875aacb118dde77a40d6cc3a91e2c1d505a4c3f3f9e92d142641
+  prism (2.3.0-arm64-darwin) sha256=eb3e9d3553ab777df9551da6f98490b5235f3823ad42dc8704a58c007bd32c04
+  prism (2.3.0-x86_64-linux-gnu) sha256=c8773b11d91c60c8dd93d5933fe964cea754b0450dfa968456fa559bb8653839
+  rake (13.4.2) sha256=cb825b2bd5f1f8e91ca37bddb4b9aaf345551b4731da62949be002fa89283701
+  rexml (3.5.3) sha256=ba00c7031849b0b8a9f5d950da713c806fef2aee7e74e8f44f1320d9b261d510
+  sass-embedded (2.3.0-arm64-darwin) sha256=911f30060db731307735f4c65837f05866e907fbc2144eb0f31c67eb9e371296
+  sass-embedded (2.3.0-x86_64-linux-gnu) sha256=492511e6bec4367f214a821e39a26d545c9047b5dafb10dfa03adef533e76780
+  temple (0.10.7) sha256=369fe560adb6534674ce232899c2232df614bcb29c5359b05efedff7a57ed9c0
+  thor (1.5.0) sha256=e3a9e55fe857e44859ce104a84675ab6e8cd59c650a49106a05f55f136425e73
+  tilt (2.10.0) sha256=b8c832e193e7e1c70a05d1c7154702499982d383c510c89d53127be468bba4f7
 
 BUNDLED WITH
-   2.2.32
+  4.0.20

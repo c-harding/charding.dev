@@ -2,6 +2,14 @@ require 'yaml'
 require 'haml'
 require 'uri'
 
+# Compile HAML source into a reusable template.
+#
+# The output buffer is an instance variable of the object the template is rendered on, so that
+# Page#capture can swap it out. The templates also expect `=` not to escape HTML.
+def haml_template(source)
+  Haml::Template.new(escape_html: false, attr_quote: "'", buffer: '@haml_buffer') { source }
+end
+
 def listing(link=nil, &block)
   src_folder = File.join(File.dirname(__FILE__), 'src')
   link = File.join(link,'') unless link.nil?
@@ -37,5 +45,5 @@ def listing(link=nil, &block)
         %li
           %a{href: link} See all…
   HAML
-  Haml::Engine.new(haml).to_html context, items: filtered_items, hide_link: hide_link, link: link
+  haml_template(haml).render context, items: filtered_items, hide_link: hide_link, link: link
 end

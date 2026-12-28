@@ -1,5 +1,5 @@
 #!/usr/bin/env ruby
-require 'sassc'
+require 'sass-embedded'
 
 require_relative 'write_if_changed'
 
@@ -7,7 +7,7 @@ processed = []
 
 def parse_sass(input, output)
   sass = File.read(input)
-  css = SassC::Engine.new(sass, style: :compressed).render
+  css = Sass.compile_string(sass, style: :compressed).css
 
   write_if_changed(output, css, log: true)
 end
