@@ -36,8 +36,9 @@ def to_xml entries
   XML
 end
 
-def strip_suffixes(filename)
-  File.join(File.dirname(filename), File.basename(filename).sub(/(?<=\.html)\..+$/, ''))
+# The path a source file is served at: src/projects/index.html.haml -> projects/
+def url_path(filename)
+  filename.delete_prefix('src/').sub(/(?<=\.html)\..+$/, '').sub(/(^|\/)index\.html$/, '\1')
 end
 
 fqdn = ARGV[0]
@@ -54,15 +55,14 @@ unless fqdn
   exit 1
 end
 
-urlset = []
+# Only tracked files, as the generated pages beside them have no history of their own
+inputs = `git ls-files -z -- 'src/*.html' 'src/*.html.*'`.split("\0")
 
-Dir.glob 'src/**/*.html{,.*}' do |input|
-  path = fqdn + strip_suffixes(input)
-  next if urlset.any? {|x| path == x.path }
-  date = `git log -1 --format=%cI #{input.shellescape}`.strip
-  urlset << Entry.new(path, date)
+urlset = inputs.reject {|input| input.end_with? '.redirect' }.map do |input|
+  date = `git log -1 --format=%cI -- #{input.shellescape}`.strip
+  Entry.new(fqdn + url_path(input), date)
 end
 
-sitemap_path = 'sitemap.xml'
+sitemap_path = 'src/sitemap.xml'
 
 write_if_changed(sitemap_path, to_xml(urlset), log: true)

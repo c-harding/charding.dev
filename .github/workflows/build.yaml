@@ -10,6 +10,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # the sitemap takes each page's date from its history
       - name: Read Ruby version
         id: ruby
         # Only major.minor, as runners drop older patch releases
