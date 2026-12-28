@@ -10,10 +10,14 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
+      - name: Read Ruby version
+        id: ruby
+        # Only major.minor, as runners drop older patch releases
+        run: echo "version=$(cut -d. -f1,2 .ruby-version)" >> "$GITHUB_OUTPUT"
       - name: Install
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '4.0' # latest 4.0.x: runners drop older patch releases, so don't use .ruby-version
+          ruby-version: ${{ steps.ruby.outputs.version }}
           bundler-cache: true # runs 'bundle install' and caches installed gems automatically
       - name: Build
         run: |
