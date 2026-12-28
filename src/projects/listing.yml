@@ -6,6 +6,10 @@
   url: https://picker.charding.dev/
   desc: a random name picker, where a model train stops at a randomly chosen person’s station. Built with three.js.
   homepage: true
+- name: TRMNLx
+  url: https://github.com/c-harding/trmnlx
+  desc: a self-hosted server for TRMNL e-ink displays, with screens for train departures, weather, maps and Strava activities.
+  homepage: true
 - name: Hiking with Charlie
   url: https://hiking.charding.dev/all
   desc: a quick view of all hikes I am organising/have organised through Hiking Buddies. Originally created in order to provide short links with improved link previews for social media.
